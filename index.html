@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>金融学习软件 · 债券 · 基金 · 股票</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="回到课程">
+      <span class="brand-mark">¥</span>
+      <div class="brand-text">
+        <strong>金融学习软件</strong>
+        <small>债券 · 基金 · 股票 | 零基础便携版</small>
+      </div>
+    </div>
+    <nav class="topnav" id="topnav">
+      <button class="nav-btn" data-route="course">课程</button>
+      <button class="nav-btn" data-route="labs">金融实验室</button>
+      <button class="nav-btn" data-route="glossary">黑话字典</button>
+      <button class="nav-btn" data-route="wrongbook">错题本</button>
+      <button class="nav-btn" data-route="notes">费曼笔记</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="exportBtn" title="导出学习数据备份">导出</button>
+      <button class="icon-btn" id="importBtn" title="导入学习数据备份">导入</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="icon-btn" id="fullscreenBtn" title="全屏显示（类似桌面应用）">⛶ 全屏</button>
+      <button class="icon-btn" id="themeBtn" title="切换浅色/深色主题">🌙 深色</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>学习进度</span>
+          <strong id="progressText">0 / 15</strong>
+        </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p class="progress-hint">完成每节课 3 道随堂测验即可打勾</p>
+      </div>
+      <div id="chapterTree"></div>
+    </aside>
+    <main class="main" id="main">
+      <div class="loading">正在加载课程…</div>
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="data/courses.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="simulators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
